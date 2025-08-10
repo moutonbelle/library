@@ -1,16 +1,21 @@
-function Book(title, author, pages, read) {
-    this.id = crypto.randomUUID();
-    this.title = title;
-    this.author = author;
-    this.pages = pages;
-    this.read = read;
+class Book {
+    id = crypto.randomUUID();
+
+    constructor (title, author, pages, read) {
+        this.title = title;
+        this.author = author;
+        this.pages = pages;
+        this.read = read;
+    }
+
+    info () {
+        return `${this.title} by ${this.author}, ${this.pages}, ${this.read ? "read." : "not yet read."}`;
+    }
+
+    toggleRead () {
+        this.read = !this.read;
+    }
 }
-
-Book.prototype.info = function () {
-    return `${this.title} by ${this.author}, ${this.pages}, ${this.read ? "read." : "not yet read."}`;
-};
-
-Book.prototype.toggleRead = function () { this.read = !this.read; }
 
 const myLibrary = [];
 const libraryDisplay = document.querySelector("#library");
